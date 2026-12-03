@@ -1,0 +1,41 @@
+connections {
+  ios-lab {
+    version = 2
+    local_addrs = %any
+    proposals = aes256-sha256-modp2048
+    fragmentation = yes
+    mobike = yes
+    encap = yes
+    pools = clients
+    local {
+      auth = pubkey
+      certs = server.pem
+      id = vpn.example.test
+    }
+    remote {
+      auth = eap-mschapv2
+      eap_id = %any
+    }
+    children {
+      lan {
+        local_ts = 192.0.2.10/32
+        esp_proposals = aes256-sha256-modp2048
+        dpd_action = clear
+      }
+    }
+  }
+}
+pools {
+  clients {
+    addrs = 10.77.77.0/24
+  }
+}
+secrets {
+  private-key {
+    file = server-key.pem
+  }
+  eap-user {
+    id = vpn-user
+    secret = REPLACE_WITH_RANDOM_SECRET
+  }
+}

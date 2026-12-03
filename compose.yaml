@@ -1,0 +1,18 @@
+name: xcode-vpn-unified
+services:
+  vpn:
+    build: .
+    image: xcode-vpn-unified:local
+    network_mode: host
+    cap_add: [NET_ADMIN, NET_RAW]
+    environment:
+      VPN_INTERFACE: '${VPN_INTERFACE:?Specify the Linux LAN interface}'
+      VPN_CLIENT_SUBNET: '${VPN_CLIENT_SUBNET:-10.77.77.0/24}'
+    volumes:
+      - '${SWANCTL_DIR:?Specify an absolute swanctl config directory}:/etc/swanctl:ro'
+    read_only: true
+    tmpfs:
+      - /run
+      - /tmp
+    stop_grace_period: 30s
+    restart: unless-stopped
